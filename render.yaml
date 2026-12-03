@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: lab-tehvil
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PLATFORM
+        value: render-paas
